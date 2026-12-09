@@ -1,0 +1,29 @@
+---
+const jobs = [
+  { role: 'Software Engineer', company: 'Amazon', dates: 'July 2024 – Present' },
+  { role: 'Junior Quantum Machine Learning Architect', company: 'TRIUMF', dates: 'September 2023 – April 2024' },
+  { role: 'Software Engineer Intern', company: 'Amazon', dates: 'May 2023 – August 2023' },
+  { role: 'Software Engineer Intern', company: 'Arista Networks', dates: 'May 2022 – August 2022' },
+  { role: 'Engineering Co-op', company: 'MineSense Technologies', dates: 'January 2021 – August 2021' },
+]
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Experience · Sebastian Gonzalez</title>
+  </head>
+  <body>
+    <a href="/">Sebastian Gonzalez</a>
+    <h1>Experience</h1>
+    <ul>
+      {jobs.map((j) => (
+        <li>
+          {j.role}<br>
+          {j.company}, Vancouver, BC<br>
+          {j.dates}
+        </li>
+      ))}
+    </ul>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+---
+const projects = [
+  {
+    title: 'Quantifying Explanation Faithfulness and Localization in CNNs vs. Vision Transformers for Skin Lesion Classification',
+    authors: 'Xiaoyan Xing, Somayeh Bahrami, Sebastian Gonzalez, Ka Wing Ariel Lee',
+    venue: 'CS 7643 Deep Learning, Georgia Institute of Technology',
+    paper: '/dermai.pdf',
+    code: 'https://github.com/SebastianGonzalez2000/dermai-explainability',
+  },
+]
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Projects · Sebastian Gonzalez</title>
+  </head>
+  <body>
+    <a href="/">Sebastian Gonzalez</a>
+    <h1>Projects</h1>
+    <ul>
+      {projects.map((p) => (
+        <li>
+          {p.title}<br>
+          {p.authors}<br>
+          {p.venue}<br>
+          <a href={p.paper}>Paper</a> · <a href={p.code}>Code</a>
+        </li>
+      ))}
+    </ul>
+  </body>
+</html>
