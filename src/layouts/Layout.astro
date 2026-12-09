@@ -1,8 +1,9 @@
 ---
-import { ClientRouter, slide } from 'astro:transitions'
+import { ClientRouter } from 'astro:transitions'
+import Art from '../components/Art.astro'
 
 const { title } = Astro.props
-const pages = ['Experience', 'Education', 'Research', 'Projects']
+const cards = ['Experience', 'Education', 'Research', 'Projects']
 const links = {
   Email: 'mailto:bastigonzalez2000@gmail.com',
   GitHub: 'https://github.com/SebastianGonzalez2000',
@@ -17,21 +18,23 @@ const links = {
     <title>{title ? `${title} · Sebastian Gonzalez` : 'Sebastian Gonzalez'}</title>
     <ClientRouter />
   </head>
-  <body>
-    <header>
-      <a href="/">Sebastian Gonzalez</a>
-      <nav>
-        {pages.map((p) => {
-          const href = `/${p.toLowerCase()}/`
-          const current = Astro.url.pathname.startsWith(href) ? 'page' : undefined
-          return <a href={href} aria-current={current}>{p}{current && <span />}</a>
-        })}
-      </nav>
-    </header>
-    <main transition:animate={slide({ duration: '0.3s' })}>
+  <body class={title && 'open'}>
+    <header><a href="/">Sebastian Gonzalez</a></header>
+    <main style={title && `view-transition-name: ${title.toLowerCase()}`}>
       {title && <h1>{title}</h1>}
       <slot />
     </main>
+    <nav>
+      {cards.map((card, i) => {
+        const name = card.toLowerCase()
+        return (
+          <a href={`/${name}/`} aria-current={card === title ? 'page' : undefined} style={`--i: ${i - 1.5}; view-transition-name: ${name}`}>
+            {card}
+            <Art name={name} />
+          </a>
+        )
+      })}
+    </nav>
     <footer>
       {Object.entries(links).map(([label, href]) => <a href={href}>{label}</a>)}
     </footer>
@@ -41,10 +44,15 @@ const links = {
 <script>
   import { navigate } from 'astro:transitions/client'
 
-  const order = [...document.querySelectorAll('header a')].map((a) => a.pathname)
+  const order = [...document.querySelectorAll('header a, nav a')].map((a) => a.pathname)
+  const seen = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add('seen')), { threshold: 0.5 })
 
-  document.addEventListener('astro:before-preparation', (e) => {
-    e.direction = order.indexOf(e.to.pathname) < order.indexOf(e.from.pathname) ? 'back' : 'forward'
+  document.addEventListener('astro:page-load', () => {
+    seen.disconnect()
+    document.querySelectorAll('article svg').forEach((svg) => seen.observe(svg))
+  })
+  document.addEventListener('astro:before-swap', (e) => {
+    e.newDocument.querySelector(`nav [href="${e.from.pathname}"]`)?.style.setProperty('view-transition-class', 'flip')
   })
   document.addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
@@ -56,62 +64,204 @@ const links = {
 <style is:global>
   :root {
     color-scheme: light dark;
-    --muted: light-dark(#666, #999);
-    --line: light-dark(#e5e5e5, #333);
+    --bg: light-dark(#f1eee7, #121212);
+    --paper: light-dark(#fffefb, #1d1d1d);
+    --ink: light-dark(#1a1a1a, #ededed);
+    --muted: light-dark(#6b6b6b, #9a9a9a);
+    --line: light-dark(#dcd7cc, #333);
+    --accent: #ff5a1f;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 1.2em 2em -1.2em rgb(0 0 0 / 0.35);
   }
   body {
-    max-width: 42rem;
-    margin: 0 auto;
+    box-sizing: border-box;
+    min-height: 100dvh;
+    margin: 0;
     padding: 2rem 1.25rem;
+    background: var(--bg);
+    color: var(--ink);
     font: 1rem/1.6 system-ui, sans-serif;
+  }
+  body:not(.open) {
+    display: grid;
+    align-content: center;
+    text-align: center;
   }
   a {
     color: inherit;
     text-underline-offset: 0.2em;
   }
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    margin-bottom: 3rem;
+  a:hover {
+    color: var(--accent);
   }
-  header > a {
-    font-weight: 600;
+  header a {
+    display: inline-block;
+    font-size: clamp(1.5rem, 7.4vw, max(5rem, 4.6vw));
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    white-space: nowrap;
     text-decoration: none;
+    view-transition-name: name;
   }
-  nav,
+  main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    text-align: left;
+    view-transition-class: flip;
+  }
+  main > p {
+    max-width: 30rem;
+    margin: 0;
+  }
+  nav {
+    --tilt: 4deg;
+    --arc: 0.45em;
+    display: grid;
+    grid-template-columns: repeat(4, 8.7em);
+    justify-content: center;
+    margin-block: 3rem;
+    font-size: min(4.6vw, max(1.45rem, 1.5vw));
+  }
+  nav a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    justify-self: center;
+    box-sizing: border-box;
+    width: 9em;
+    aspect-ratio: 5 / 7;
+    padding: 0.7em;
+    border: 1px solid var(--line);
+    border-radius: 0.6em;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-align: left;
+    text-decoration: none;
+    rotate: calc(var(--i) * var(--tilt));
+    translate: 0 calc(var(--i) * var(--i) * var(--arc));
+    transition: 0.25s;
+  }
+  nav a:is(:hover, :focus-visible) {
+    z-index: 1;
+    rotate: 0deg;
+    translate: 0 -0.8em;
+  }
+  svg {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  svg * {
+    stroke-dasharray: 1.25 1.35;
+  }
+  nav svg {
+    stroke-width: 0.6;
+  }
+  nav svg * {
+    animation: draw 1.2s calc(0.5s + var(--i) * 0.15s) backwards;
+  }
+  nav a:is(:hover, :focus-visible) svg * {
+    stroke-dashoffset: -2.6;
+    transition: stroke-dashoffset 1.2s linear(0, 0.5 20%, 1);
+  }
+  .a {
+    stroke: var(--accent);
+  }
+  .seen * {
+    animation: draw 1s 0.4s backwards;
+  }
+  @media (scripting: enabled) {
+    article svg:not(.seen) * {
+      stroke-dashoffset: 1.3;
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1.3;
+    }
+  }
   footer,
   .links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
   }
-  nav a {
-    position: relative;
+  footer {
+    justify-content: center;
+  }
+  .meta,
+  .links,
+  footer {
     color: var(--muted);
-    text-decoration: none;
+    font-size: 0.9rem;
   }
-  nav a:hover,
-  nav a[aria-current] {
-    color: inherit;
+  img {
+    flex: none;
+    border-radius: 50%;
   }
-  nav span {
-    position: absolute;
-    inset: auto 0 -0.25rem;
-    height: 2px;
-    background: currentColor;
-    view-transition-name: marker;
+  .open {
+    padding: 1.5rem 1.25rem 6rem;
+  }
+  .open header,
+  .open main,
+  .open footer {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+  .open header a {
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .open main {
+    display: block;
+    margin-block: 1.5rem;
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+  }
+  .open nav {
+    --tilt: 0deg;
+    --arc: 0em;
+    position: fixed;
+    inset: auto 0 0;
+    grid-template-columns: repeat(3, 9.6em);
+    height: 2.4em;
+    margin: 0;
+    padding-top: 1.5em;
+    background: linear-gradient(transparent, var(--bg) 1.5em);
+    font-size: min(0.95rem, 3.2vw);
+  }
+  .open nav [aria-current] {
+    display: none;
+  }
+  .open nav a:is(:hover, :focus-visible) {
+    translate: 0 -1em;
   }
   h1 {
     margin: 0 0 1.5rem;
-    font-size: 1.75rem;
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
   h2 {
     margin: 3rem 0 1rem;
     font-size: 1.25rem;
   }
   article {
+    display: grid;
+    grid-template-columns: clamp(2.5rem, 10vw, 4.5rem) 1fr;
+    gap: clamp(0.75rem, 3vw, 1.5rem);
     padding: 1.25rem 0;
     border-top: 1px solid var(--line);
   }
@@ -122,24 +272,50 @@ const links = {
   article p {
     margin: 0.25rem 0 0;
   }
-  .meta,
-  .links,
-  footer {
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-  footer {
-    margin-top: 3rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
-    view-transition-name: footer;
-  }
-  img {
-    display: block;
-    margin-bottom: 1.5rem;
-    border-radius: 50%;
-  }
   ul {
     padding-left: 1.25rem;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.5s;
+  }
+  ::view-transition-group(.flip) {
+    z-index: 1;
+  }
+  ::view-transition-old(.flip),
+  ::view-transition-new(.flip) {
+    transform-origin: 50% min(50%, 22rem);
+  }
+  ::view-transition-old(.flip) {
+    animation: flip-out 0.25s ease-in both;
+  }
+  ::view-transition-new(.flip) {
+    animation: flip-in 0.25s 0.25s ease-out both;
+  }
+  @keyframes flip-out {
+    to {
+      transform: perspective(60rem) rotateY(90deg);
+    }
+  }
+  @keyframes flip-in {
+    from {
+      transform: perspective(60rem) rotateY(-90deg);
+    }
+  }
+  @media (width < 54rem) {
+    nav {
+      --tilt: 1.5deg;
+      --arc: 0em;
+      grid-template-columns: repeat(2, 9.3em);
+      row-gap: 0.5em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+      transition: none !important;
+    }
   }
 </style>

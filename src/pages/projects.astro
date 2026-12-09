@@ -4,6 +4,7 @@ import Entry from '../components/Entry.astro'
 
 const projects = [
   {
+    art: 'saliency',
     title: 'Quantifying Explanation Faithfulness and Localization in CNNs vs. Vision Transformers for Skin Lesion Classification',
     authors: 'Xiaoyan Xing, Somayeh Bahrami, Sebastian Gonzalez, Ka Wing Ariel Lee',
     venue: 'CS 7643 Deep Learning, Georgia Institute of Technology',
@@ -16,5 +17,5 @@ const projects = [
 ]
 ---
 <Layout title="Projects">
-  {projects.map((p) => <Entry title={p.title} meta={[p.authors, p.venue]} text={p.text} links={p.links} />)}
+  {projects.map((p) => <Entry art={p.art} title={p.title} meta={[p.authors, p.venue]} text={p.text} links={p.links} />)}
 </Layout>

@@ -4,6 +4,7 @@ import Entry from '../components/Entry.astro'
 
 const papers = [
   {
+    art: 'bipartite',
     title: 'Conditioned quantum-assisted deep generative surrogate for particle-calorimeter interactions',
     authors: 'J. Quetzalcóatl Toledo-Marín, Sebastian Gonzalez, Hao Jia, Ian Lu, Deniz Sogutlu, Abhishek Abhishek, Colin Gay, Eric Paquet, Roger G. Melko, Geoffrey C. Fox, Maximilian Swiatlowski, Wojciech Fedorko',
     venue: 'npj Quantum Information 11, 114 (2025)',
@@ -14,6 +15,7 @@ const papers = [
     },
   },
   {
+    art: 'fourpartite',
     title: 'Zephyr quantum-assisted hierarchical Calo4pQVAE for particle-calorimeter interactions',
     authors: 'Ian Lu, Hao Jia, Sebastian Gonzalez, Deniz Sogutlu, J. Quetzalcoatl Toledo-Marin, Sehmimul Hoque, Abhishek Abhishek, Colin Gay, Roger Melko, Eric Paquet, Geoffrey Fox, Maximilian Swiatlowski, Wojciech Fedorko',
     venue: 'NeurIPS 2024 Workshop on Machine Learning and the Physical Sciences',
@@ -21,6 +23,7 @@ const papers = [
     links: { Paper: 'https://arxiv.org/abs/2412.04677' },
   },
   {
+    art: 'causal',
     title: 'Triangular Monotonic Generative Models Can Perform Causal Discovery',
     authors: 'Quanhan Xi, Sebastian Gonzalez, Benjamin Bloem-Reddy',
     venue: 'NeurIPS 2023 Workshop on Causal Representation Learning',
@@ -31,6 +34,7 @@ const papers = [
     },
   },
   {
+    art: 'retry',
     title: "Teaching CS1 with a Mastery Learning Framework: Impact on Students' Learning and Engagement",
     authors: 'Giulia Toti, Guoning Chen, Sebastian Gonzalez',
     venue: 'ITiCSE 2023',
@@ -40,5 +44,5 @@ const papers = [
 ]
 ---
 <Layout title="Research">
-  {papers.map((p) => <Entry title={p.title} meta={[p.authors, p.venue]} text={p.text} links={p.links} />)}
+  {papers.map((p) => <Entry art={p.art} title={p.title} meta={[p.authors, p.venue]} text={p.text} links={p.links} />)}
 </Layout>
