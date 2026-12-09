@@ -1,4 +1,6 @@
 ---
+import { ClientRouter, slide } from 'astro:transitions'
+
 const { title } = Astro.props
 const pages = ['Experience', 'Education', 'Research', 'Projects']
 const links = {
@@ -13,18 +15,20 @@ const links = {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width">
     <title>{title ? `${title} · Sebastian Gonzalez` : 'Sebastian Gonzalez'}</title>
+    <ClientRouter />
   </head>
   <body>
     <header>
       <a href="/">Sebastian Gonzalez</a>
       <nav>
         {pages.map((p) => {
-          const href = `/${p.toLowerCase()}`
-          return <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>{p}</a>
+          const href = `/${p.toLowerCase()}/`
+          const current = Astro.url.pathname.startsWith(href) ? 'page' : undefined
+          return <a href={href} aria-current={current}>{p}{current && <span />}</a>
         })}
       </nav>
     </header>
-    <main>
+    <main transition:animate={slide({ duration: '0.3s' })}>
       {title && <h1>{title}</h1>}
       <slot />
     </main>
@@ -33,6 +37,21 @@ const links = {
     </footer>
   </body>
 </html>
+
+<script>
+  import { navigate } from 'astro:transitions/client'
+
+  const order = [...document.querySelectorAll('header a')].map((a) => a.pathname)
+
+  document.addEventListener('astro:before-preparation', (e) => {
+    e.direction = order.indexOf(e.to.pathname) < order.indexOf(e.from.pathname) ? 'back' : 'forward'
+  })
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+    const to = order[order.indexOf(location.pathname) + { ArrowLeft: -1, ArrowRight: 1 }[e.key]]
+    if (to) navigate(to)
+  })
+</script>
 
 <style is:global>
   :root {
@@ -69,12 +88,20 @@ const links = {
     gap: 0.25rem 1.25rem;
   }
   nav a {
+    position: relative;
     color: var(--muted);
     text-decoration: none;
   }
   nav a:hover,
   nav a[aria-current] {
     color: inherit;
+  }
+  nav span {
+    position: absolute;
+    inset: auto 0 -0.25rem;
+    height: 2px;
+    background: currentColor;
+    view-transition-name: marker;
   }
   h1 {
     margin: 0 0 1.5rem;
@@ -105,6 +132,7 @@ const links = {
     margin-top: 3rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--line);
+    view-transition-name: footer;
   }
   img {
     display: block;
