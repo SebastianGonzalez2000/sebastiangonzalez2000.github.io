@@ -1,4 +1,7 @@
 ---
+import Layout from '../layouts/Layout.astro'
+import Entry from '../components/Entry.astro'
+
 const degrees = [
   {
     degree: 'MSc Computer Science, Specialization in Machine Learning',
@@ -11,24 +14,22 @@ const degrees = [
     dates: 'September 2019 – May 2024',
   },
 ]
+const awards = [
+  { name: 'Academic Award of Excellence, for the highest graduating average in the Computer Science combined majors', years: '2024' },
+  { name: 'Gordon Merritt Shrum Memorial Scholarship', years: '2023' },
+  { name: 'Charles and Jane Banks Scholarship', years: '2022' },
+  { name: 'Thomas and Evelyn Hebb Memorial Scholarship', years: '2022' },
+  { name: 'Computer Science Scholarship', years: '2022' },
+  { name: 'David Shum Memorial Prize in Computer Science', years: '2022' },
+  { name: 'Dean of Science Scholarship', years: '2021' },
+  { name: 'Faculty of Science International Student Scholarship', years: '2020, 2021' },
+  { name: 'Trek Excellence Scholarship', years: '2020, 2021' },
+]
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
-    <title>Education · Sebastian Gonzalez</title>
-  </head>
-  <body>
-    <a href="/">Sebastian Gonzalez</a>
-    <h1>Education</h1>
-    <ul>
-      {degrees.map((d) => (
-        <li>
-          {d.degree}<br>
-          {d.school}<br>
-          {d.dates}
-        </li>
-      ))}
-    </ul>
-  </body>
-</html>
+<Layout title="Education">
+  {degrees.map((d) => <Entry title={d.degree} meta={[`${d.school} · ${d.dates}`]} />)}
+  <h2>Honors and awards</h2>
+  <ul>
+    {awards.map((a) => <li>{a.name} <span class="meta">{a.years}</span></li>)}
+  </ul>
+</Layout>

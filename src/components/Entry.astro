@@ -1,0 +1,13 @@
+---
+const { title, meta, text, links = {} } = Astro.props
+---
+<article>
+  <h2>{title}</h2>
+  {meta.map((m) => <p class="meta">{m}</p>)}
+  {text && <p>{text}</p>}
+  {Object.keys(links).length > 0 && (
+    <p class="links">
+      {Object.entries(links).map(([label, href]) => <a href={href}>{label}</a>)}
+    </p>
+  )}
+</article>
