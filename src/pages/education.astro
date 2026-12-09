@@ -8,12 +8,14 @@ const degrees = [
     degree: 'MSc Computer Science, Specialization in Machine Learning',
     school: 'Georgia Institute of Technology',
     dates: 'September 2025 – Present',
+    links: { Transcript: '/gt-transcript.pdf' },
   },
   {
     art: 'pendulum',
     degree: 'BSc Combined Major in Physics and Computer Science',
     school: 'The University of British Columbia',
     dates: 'September 2019 – May 2024',
+    links: { Transcript: '/ubc-transcript.pdf' },
   },
 ]
 const awards = [
@@ -29,7 +31,7 @@ const awards = [
 ]
 ---
 <Layout title="Education">
-  {degrees.map((d) => <Entry art={d.art} title={d.degree} meta={[`${d.school} · ${d.dates}`]} />)}
+  {degrees.map((d) => <Entry art={d.art} title={d.degree} meta={[`${d.school} · ${d.dates}`]} links={d.links} />)}
   <h2>Honors and awards</h2>
   <ul>
     {awards.map((a) => <li>{a.name} <span class="meta">{a.years}</span></li>)}
