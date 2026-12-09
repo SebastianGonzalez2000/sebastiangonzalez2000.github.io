@@ -1,0 +1,34 @@
+---
+const degrees = [
+  {
+    degree: 'MSc Computer Science, Specialization in Machine Learning',
+    school: 'Georgia Institute of Technology',
+    dates: 'September 2025 – Present',
+  },
+  {
+    degree: 'BSc Combined Major in Physics and Computer Science',
+    school: 'The University of British Columbia',
+    dates: 'September 2019 – May 2024',
+  },
+]
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Education · Sebastian Gonzalez</title>
+  </head>
+  <body>
+    <a href="/">Sebastian Gonzalez</a>
+    <h1>Education</h1>
+    <ul>
+      {degrees.map((d) => (
+        <li>
+          {d.degree}<br>
+          {d.school}<br>
+          {d.dates}
+        </li>
+      ))}
+    </ul>
+  </body>
+</html>
