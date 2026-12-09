@@ -1,0 +1,51 @@
+---
+const papers = [
+  {
+    title: "Teaching CS1 with a Mastery Learning Framework: Impact on Students' Learning and Engagement",
+    authors: 'Giulia Toti, Guoning Chen, Sebastian Gonzalez',
+    venue: 'ITiCSE 2023',
+    url: 'https://dl.acm.org/doi/abs/10.1145/3587102.3588844',
+  },
+  {
+    title: 'Triangular Monotonic Generative Models Can Perform Causal Discovery',
+    authors: 'Quanhan Xi, Sebastian Gonzalez, Benjamin Bloem-Reddy',
+    venue: 'NeurIPS 2023 Workshop on Causal Representation Learning',
+    url: 'https://openreview.net/forum?id=kbXmvuk2Mc',
+    code: 'https://github.com/SebastianGonzalez2000/CausalNF',
+  },
+  {
+    title: 'Zephyr quantum-assisted hierarchical Calo4pQVAE for particle-calorimeter interactions',
+    authors: 'Ian Lu, Hao Jia, Sebastian Gonzalez, Deniz Sogutlu, J. Quetzalcoatl Toledo-Marin, Sehmimul Hoque, Abhishek Abhishek, Colin Gay, Roger Melko, Eric Paquet, Geoffrey Fox, Maximilian Swiatlowski, Wojciech Fedorko',
+    venue: 'NeurIPS 2024 Workshop on Machine Learning and the Physical Sciences',
+    url: 'https://arxiv.org/abs/2412.04677',
+  },
+  {
+    title: 'Conditioned quantum-assisted deep generative surrogate for particle-calorimeter interactions',
+    authors: 'J. Quetzalcóatl Toledo-Marín, Sebastian Gonzalez, Hao Jia, Ian Lu, Deniz Sogutlu, Abhishek Abhishek, Colin Gay, Eric Paquet, Roger G. Melko, Geoffrey C. Fox, Maximilian Swiatlowski, Wojciech Fedorko',
+    venue: 'npj Quantum Information 11, 114 (2025)',
+    url: 'https://www.nature.com/articles/s41534-025-01040-x',
+    code: 'https://github.com/QaloSim/CaloQVAE/tree/arXiv2410',
+  },
+]
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Research · Sebastian Gonzalez</title>
+  </head>
+  <body>
+    <a href="/">Sebastian Gonzalez</a>
+    <h1>Research</h1>
+    <ul>
+      {papers.map((p) => (
+        <li>
+          <a href={p.url}>{p.title}</a><br>
+          {p.authors}<br>
+          {p.venue}
+          {p.code && <><br><a href={p.code}>Code</a></>}
+        </li>
+      ))}
+    </ul>
+  </body>
+</html>
