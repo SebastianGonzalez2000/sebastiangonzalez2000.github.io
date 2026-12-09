@@ -1,29 +1,40 @@
 ---
+import Layout from '../layouts/Layout.astro'
+import Entry from '../components/Entry.astro'
+
 const jobs = [
-  { role: 'Software Engineer', company: 'Amazon', dates: 'July 2024 – Present' },
-  { role: 'Junior Quantum Machine Learning Architect', company: 'TRIUMF', dates: 'September 2023 – April 2024' },
-  { role: 'Software Engineer Intern', company: 'Amazon', dates: 'May 2023 – August 2023' },
-  { role: 'Software Engineer Intern', company: 'Arista Networks', dates: 'May 2022 – August 2022' },
-  { role: 'Engineering Co-op', company: 'MineSense Technologies', dates: 'January 2021 – August 2021' },
+  {
+    role: 'Software Engineer',
+    company: 'Amazon',
+    dates: 'July 2024 – Present',
+    text: 'Reworked the metadata consistency model of Amazon SNS and the control plane caching of Amazon SQS and SNS.',
+  },
+  {
+    role: 'Junior Quantum Machine Learning Architect',
+    company: 'TRIUMF',
+    dates: 'September 2023 – April 2024',
+    text: 'Co-developed a generative model for high-energy physics simulation and its training pipeline across NVIDIA GPUs and D-Wave quantum hardware.',
+  },
+  {
+    role: 'Software Engineer Intern',
+    company: 'Amazon',
+    dates: 'May 2023 – August 2023',
+    text: 'Built full-text search for an Amazon SQS search API with DynamoDB and OpenSearch.',
+  },
+  {
+    role: 'Software Engineer Intern',
+    company: 'Arista Networks',
+    dates: 'May 2022 – August 2022',
+    text: 'Implemented direct CPU-to-silicon communication for multi-layer switching chips and built packet analysis tools in Python and C++.',
+  },
+  {
+    role: 'Engineering Co-op',
+    company: 'MineSense Technologies',
+    dates: 'January 2021 – August 2021',
+    text: 'Tested mineral detectors end to end and wrote software that detects X-ray emitter irregularities.',
+  },
 ]
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
-    <title>Experience · Sebastian Gonzalez</title>
-  </head>
-  <body>
-    <a href="/">Sebastian Gonzalez</a>
-    <h1>Experience</h1>
-    <ul>
-      {jobs.map((j) => (
-        <li>
-          {j.role}<br>
-          {j.company}, Vancouver, BC<br>
-          {j.dates}
-        </li>
-      ))}
-    </ul>
-  </body>
-</html>
+<Layout title="Experience">
+  {jobs.map((j) => <Entry title={j.role} meta={[`${j.company} · Vancouver, BC · ${j.dates}`]} text={j.text} />)}
+</Layout>

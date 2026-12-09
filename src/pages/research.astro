@@ -1,51 +1,44 @@
 ---
+import Layout from '../layouts/Layout.astro'
+import Entry from '../components/Entry.astro'
+
 const papers = [
   {
-    title: "Teaching CS1 with a Mastery Learning Framework: Impact on Students' Learning and Engagement",
-    authors: 'Giulia Toti, Guoning Chen, Sebastian Gonzalez',
-    venue: 'ITiCSE 2023',
-    url: 'https://dl.acm.org/doi/abs/10.1145/3587102.3588844',
-  },
-  {
-    title: 'Triangular Monotonic Generative Models Can Perform Causal Discovery',
-    authors: 'Quanhan Xi, Sebastian Gonzalez, Benjamin Bloem-Reddy',
-    venue: 'NeurIPS 2023 Workshop on Causal Representation Learning',
-    url: 'https://openreview.net/forum?id=kbXmvuk2Mc',
-    code: 'https://github.com/SebastianGonzalez2000/CausalNF',
+    title: 'Conditioned quantum-assisted deep generative surrogate for particle-calorimeter interactions',
+    authors: 'J. Quetzalcóatl Toledo-Marín, Sebastian Gonzalez, Hao Jia, Ian Lu, Deniz Sogutlu, Abhishek Abhishek, Colin Gay, Eric Paquet, Roger G. Melko, Geoffrey C. Fox, Maximilian Swiatlowski, Wojciech Fedorko',
+    venue: 'npj Quantum Information 11, 114 (2025)',
+    text: "A conditioned variational autoencoder with a restricted Boltzmann machine prior, sampled on D-Wave's Pegasus quantum annealer, that simulates particle showers in calorimeters.",
+    links: {
+      Paper: 'https://www.nature.com/articles/s41534-025-01040-x',
+      Code: 'https://github.com/QaloSim/CaloQVAE/tree/arXiv2410',
+    },
   },
   {
     title: 'Zephyr quantum-assisted hierarchical Calo4pQVAE for particle-calorimeter interactions',
     authors: 'Ian Lu, Hao Jia, Sebastian Gonzalez, Deniz Sogutlu, J. Quetzalcoatl Toledo-Marin, Sehmimul Hoque, Abhishek Abhishek, Colin Gay, Roger Melko, Eric Paquet, Geoffrey Fox, Maximilian Swiatlowski, Wojciech Fedorko',
     venue: 'NeurIPS 2024 Workshop on Machine Learning and the Physical Sciences',
-    url: 'https://arxiv.org/abs/2412.04677',
+    text: "A hierarchical variational autoencoder whose four-partite restricted Boltzmann machine prior maps onto D-Wave's Zephyr quantum annealer, used to generate calorimeter showers.",
+    links: { Paper: 'https://arxiv.org/abs/2412.04677' },
   },
   {
-    title: 'Conditioned quantum-assisted deep generative surrogate for particle-calorimeter interactions',
-    authors: 'J. Quetzalcóatl Toledo-Marín, Sebastian Gonzalez, Hao Jia, Ian Lu, Deniz Sogutlu, Abhishek Abhishek, Colin Gay, Eric Paquet, Roger G. Melko, Geoffrey C. Fox, Maximilian Swiatlowski, Wojciech Fedorko',
-    venue: 'npj Quantum Information 11, 114 (2025)',
-    url: 'https://www.nature.com/articles/s41534-025-01040-x',
-    code: 'https://github.com/QaloSim/CaloQVAE/tree/arXiv2410',
+    title: 'Triangular Monotonic Generative Models Can Perform Causal Discovery',
+    authors: 'Quanhan Xi, Sebastian Gonzalez, Benjamin Bloem-Reddy',
+    venue: 'NeurIPS 2023 Workshop on Causal Representation Learning',
+    text: 'Shows that triangular monotonic generative models, such as normalizing flows, can recover causal structure from data.',
+    links: {
+      Paper: 'https://openreview.net/forum?id=kbXmvuk2Mc',
+      Code: 'https://github.com/SebastianGonzalez2000/CausalNF',
+    },
+  },
+  {
+    title: "Teaching CS1 with a Mastery Learning Framework: Impact on Students' Learning and Engagement",
+    authors: 'Giulia Toti, Guoning Chen, Sebastian Gonzalez',
+    venue: 'ITiCSE 2023',
+    text: 'An experience report on restructuring a large introductory programming course so that students can attempt each unit test several times without penalty.',
+    links: { Paper: 'https://dl.acm.org/doi/abs/10.1145/3587102.3588844' },
   },
 ]
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
-    <title>Research · Sebastian Gonzalez</title>
-  </head>
-  <body>
-    <a href="/">Sebastian Gonzalez</a>
-    <h1>Research</h1>
-    <ul>
-      {papers.map((p) => (
-        <li>
-          <a href={p.url}>{p.title}</a><br>
-          {p.authors}<br>
-          {p.venue}
-          {p.code && <><br><a href={p.code}>Code</a></>}
-        </li>
-      ))}
-    </ul>
-  </body>
-</html>
+<Layout title="Research">
+  {papers.map((p) => <Entry title={p.title} meta={[p.authors, p.venue]} text={p.text} links={p.links} />)}
+</Layout>
